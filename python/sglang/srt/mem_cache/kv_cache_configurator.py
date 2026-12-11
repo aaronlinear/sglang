@@ -522,11 +522,11 @@ class KVCacheConfigurator:
             not self.is_draft_worker
             and self.spec_algorithm.is_dflash_family()
             and aux.draft_model_config is not None
-            and aux.dflash_draft_num_layers is not None
+            and aux.dflash_draft_full_attention_layers is not None
         ):
             self.dflash_draft_cell_size_per_token = resolve_dflash_draft_cell_size(
                 draft_model_config=aux.draft_model_config,
-                draft_num_layers=aux.dflash_draft_num_layers,
+                draft_num_layers=aux.dflash_draft_full_attention_layers,
                 attn_tp_size=self.draft_attn_tp_size,
                 algo_label="DFLASH" if self.spec_algorithm.is_dflash() else None,
             )
